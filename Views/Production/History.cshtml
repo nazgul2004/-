@@ -1,0 +1,25 @@
+﻿@model List<Milk1.Models.ПроизводствоПродукции>
+
+<h2>История производства</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Продукция</th>
+            <th>Количество</th>
+            <th>Сотрудник</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Дата</td>
+                <td>@item.ПродукцияNavigation?.Наименование</td>
+                <td>@item.Количество</td>
+                <td>@item.СотрудникNavigation?.Фио</td>
+            </tr>
+        }
+    </tbody>
+</table>

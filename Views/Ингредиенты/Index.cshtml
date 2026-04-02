@@ -1,0 +1,268 @@
+﻿@model IEnumerable<Milk1.Models.ГотоваяПродукция>
+@{
+    ViewData["Title"] = "Ингредиенты";
+    int? selectedProduct = ViewBag.SelectedProduct as int?;
+    var ингредиенты = ViewBag.Ингредиенты as List<Milk1.Models.Ингредиенты>;
+    var сырьеСписок = ViewBag.СырьеСписок as List<Milk1.Models.Сырьё>;
+}
+
+<h2 class="text-center">Ингредиенты</h2>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger text-center">@TempData["Error"]</div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let modal = document.getElementById("addModal");
+            modal.style.display = "flex"; // Делаем модальное окно видимым
+
+            document.getElementById("addКоличество").value = '@ViewBag.СохранённоеКоличество';
+            document.getElementById("сырьеId").value = '@ViewBag.СохранённоеСырье';
+        });
+    </script>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+<div class="form-group text-center">
+    <label for="productSelect" class="font-weight-bold">Выберите готовую продукцию:</label>
+    <select id="productSelect" class="form-control mx-auto w-50">
+        <option value="">-- Выберите --</option>
+        @foreach (var product in Model)
+        {
+            <option value="@product.Id" selected="@(selectedProduct == product.Id ? "selected" : null)">
+                @product.Наименование
+            </option>
+        }
+    </select>
+</div>
+<div class="text-center mt-4">
+    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Главное меню</a>
+</div>
+@if (selectedProduct.HasValue && ингредиенты != null)
+{
+    <table class="table table-bordered table-hover mt-3 text-center">
+        <thead class="thead-dark">
+            <tr>
+                <th>Сырье</th>
+                <th>Количество</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in ингредиенты)
+            {
+                <tr>
+                    <td>@item.СырьеNavigation?.Наименование</td>
+                    <td>@(string.Format("{0:F2}", item.Количество))</td>
+                    <td>
+                        <button class="btn btn-warning" onclick="openEditModal(@item.Id, '@item.Количество', @item.Сырье, '@Model.FirstOrDefault(m => m.Id == selectedProduct)?.Наименование')">Изменить</button>
+                        <form method="post" action="@Url.Action("Удалить")" style="display:inline;" onsubmit="return confirmDelete();">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <input type="hidden" name="productId" value="@item.Продукция" />
+                            <button type="submit" class="btn btn-danger">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="text-center">
+        <button class="btn btn-primary" onclick="openAddModal('@Model.FirstOrDefault(m => m.Id == selectedProduct)?.Наименование')">Добавить ингредиент</button>
+    </div>
+}
+
+<div id="addModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('addModal')">&times;</span>
+        <h2 class="modal-title">Добавить ингредиент</h2>
+        <p id="addModalTitle" class="text-muted"></p>
+
+        <!-- Блок ошибки, который появится внутри модального окна -->
+        @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+        {
+            <div class="alert alert-danger text-center">@ViewBag.ErrorMessage</div>
+        }
+
+        <form id="addForm" asp-action="Добавить" method="post">
+            <input type="hidden" name="продукцияId" value="@ViewBag.SelectedProduct" />
+
+            <label for="сырьеId">Выберите сырье:</label>
+            <select id="сырьеId" name="сырьеId" class="form-control" required>
+                @foreach (var сырье in ViewBag.СырьеСписок as List<Milk1.Models.Сырьё>)
+                {
+                    <option value="@сырье.Id" selected="@(сырье.Id == ViewBag.СохранённоеСырье ? "selected" : null)">
+                        @сырье.Наименование
+                    </option>
+                }
+            </select>
+
+            <label for="количество">Количество:</label>
+            <input type="number" id="addКоличество" name="количество" step="0.01" lang="en" class="form-control"
+                   value="@(ViewBag.СохранённоеКоличество ?? 0)" required />
+
+
+            <button type="submit" class="btn btn-success btn-block mt-3">Добавить</button>
+        </form>
+    </div>
+</div>
+
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('editModal')">&times;</span>
+        <h2 class="modal-title">Изменить ингредиент</h2>
+        <p id="editModalProduct" class="text-muted"></p>
+
+        <form asp-action="Изменить" method="post">
+            <input type="hidden" id="editId" name="id" />
+            <input type="hidden" name="productId" value="@selectedProduct" />
+
+            <label for="editСырье">Выберите сырье:</label>
+            <select id="editСырье" name="сырьеId" class="form-control" required>
+                @foreach (var сырье in ViewBag.СырьеСписок as List<Milk1.Models.Сырьё>)
+                {
+                    <option value="@сырье.Id">@сырье.Наименование</option>
+                }
+            </select>
+
+            <label for="editКоличество">Количество:</label>
+            <input type="number" id="editКоличество" name="количество" step="0.01" lang="en" class="form-control" required />
+
+            <button type="submit" class="btn btn-warning btn-block mt-3">Сохранить</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const productSelect = document.getElementById("productSelect");
+
+        productSelect.addEventListener("change", function () {
+            let selectedValue = this.value;
+            if (selectedValue) {
+                window.location.href = '@Url.Action("Index")' + '?productId=' + selectedValue;
+            }
+        });
+
+        // Убеждаемся, что модальные окна скрыты при загрузке страницы
+        document.getElementById("addModal").style.display = "none";
+        document.getElementById("editModal").style.display = "none";
+
+        // Проверяем, есть ли сообщение об ошибке
+        const errorMessage = "@ViewBag.ErrorMessage";
+        if (errorMessage.trim() !== "") {
+            let modal = document.getElementById("addModal");
+            if (modal) {
+                modal.style.display = "flex";
+            }
+        }
+    });
+
+    function confirmDelete() {
+        return confirm("Вы уверены, что хотите удалить этот ингредиент?");
+    }
+
+    function openEditModal(id, quantity, сырьеId, productName) {
+        let modal = document.getElementById("editModal");
+
+        document.getElementById("editId").value = id;
+        document.getElementById("editКоличество").value = parseFloat(quantity.replace(',', '.')).toFixed(2);
+        document.getElementById("editModalProduct").textContent = `Готовая продукция: ${productName}`;
+
+        let сырьеSelect = document.getElementById("editСырье");
+        for (let option of сырьеSelect.options) {
+            if (parseInt(option.value) === parseInt(сырьеId)) {
+                option.selected = true;
+                break;
+            }
+        }
+
+        modal.style.display = "flex";
+    }
+
+    function openAddModal(productName) {
+        let modal = document.getElementById("addModal");
+
+        if (!modal.style.display || modal.style.display === "none") {
+            document.getElementById("addModalTitle").textContent = `Добавление ингредиента для: ${productName}`;
+            modal.style.display = "flex";
+        }
+    }
+
+    function closeModal(modalId) {
+        let modal = document.getElementById(modalId);
+        if (modal) {
+            modal.style.display = "none";
+        }
+    }
+
+    document.addEventListener("click", function (event) {
+        let addModal = document.getElementById("addModal");
+        let editModal = document.getElementById("editModal");
+
+        // Закрытие модального окна при клике вне его
+        if (event.target === addModal) {
+            addModal.style.display = "none";
+        }
+        if (event.target === editModal) {
+            editModal.style.display = "none";
+        }
+    });
+</script>
+
+<style>
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        width: 400px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .close {
+        float: right;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .close:hover {
+            color: red;
+        }
+
+    .form-control {
+        margin-bottom: 10px;
+    }
+
+    .btn-block {
+        width: 100%;
+    }
+</style>

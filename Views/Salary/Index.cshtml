@@ -1,0 +1,121 @@
+﻿@model List<Milk1.Models.Salary>
+@{
+    ViewBag.Title = "Расчёт и выплата зарплаты";
+    int? year = ViewBag.Year;
+    int? month = ViewBag.Month;
+
+    var hasUnpaid = Model.Any(m => !m.Status);
+    var generalSum = hasUnpaid ? (Model.FirstOrDefault()?.General ?? 0) : 0;
+    var paidSum = Model.Where(m => m.Status).Sum(m => m.TotalSalary);
+
+    var currentYear = DateTime.Now.Year;
+    var yearList = Enumerable.Range(currentYear - 5, 10).ToList(); // 10 лет: от текущего - 5 до +4
+    var months = new[] { "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь" };
+}
+
+<h2>Зарплата за @month.@year</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form method="get" asp-action="Index" class="mb-3 form-inline">
+    <label for="year" class="mr-2">Год:</label>
+    <select id="year" name="year" class="form-control mr-3" required>
+        @foreach (var y in yearList)
+        {
+            <option value="@y" selected="@(year == y ? "selected" : null)">@y</option>
+        }
+    </select>
+
+    <label for="month" class="mr-2">Месяц:</label>
+    <select id="month" name="month" class="form-control mr-3" required>
+        @for (int i = 0; i < months.Length; i++)
+        {
+            int value = i + 1;
+            <option value="@value" selected="@(month == value ? "selected" : null)">@months[i]</option>
+        }
+    </select>
+
+    <button type="submit" class="btn btn-primary">Рассчитать</button>
+</form>
+
+@if (Model.Any())
+{
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <strong>Общая сумма к выплате:</strong> @generalSum.ToString("C2")
+            &nbsp;&nbsp;&nbsp;
+            <strong>Выплачено:</strong> @paidSum.ToString("C2")
+        </div>
+
+        @if (hasUnpaid)
+        {
+            <form method="post" asp-action="Viplata" class="mb-0">
+                <input type="hidden" name="year" value="@year" />
+                <input type="hidden" name="month" value="@month" />
+                <button type="submit" class="btn btn-success">Выплатить всем</button>
+            </form>
+        }
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Сотрудник</th>
+                <th>Год</th>
+                <th>Месяц</th>
+                <th>Закупка</th>
+                <th>Производство</th>
+                <th>Продажа</th>
+                <th>Всего операций</th>
+                <th>Бонус</th>
+                <th>Итоговая зарплата</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.IdSotrNavigation?.Фио</td>
+                    <td>@item.Year</td>
+                    <td>@months[item.Month - 1]</td>
+                    <td>@item.QuaZakupkaSyrya</td>
+                    <td>@item.QuaProizvodstvoProdukcii</td>
+                    <td>@item.QuaProdajaProdukcii</td>
+                    <td>@item.TotalQua</td>
+                    <td>@item.Bonus.ToString("F2")</td>
+                    <td>@item.TotalSalary.ToString("F2")</td>
+                    <td>
+                        @if (item.Status)
+                        {
+                            <span class="text-success">Выплачено</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Не выплачено</span>
+                        }
+                    </td>
+                    <td>
+                        <a class="btn btn-sm btn-warning"
+                           href="@(!item.Status ? Url.Action("Edit", new { id = item.Id }) : "#")"
+                        @(item.Status ? "onclick=\"alert('Редактирование невозможно: зарплата уже выплачена.'); return false;\"" : "")>
+                            Редактировать
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Нет данных за указанный период.</p>
+}

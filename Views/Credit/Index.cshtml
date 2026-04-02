@@ -1,0 +1,28 @@
+﻿@{
+    ViewBag.Title = "Создание кредита";
+}
+<h2>Создание нового кредита</h2>
+
+<form method="post">
+    <label>Сумма кредита:</label>
+    <input type="number" name="sum" step="0.01" required /><br />
+
+    <label>Дата начала:</label>
+    <input type="date" name="beginDate" required /><br />
+
+    <label>Срок (в годах):</label>
+    <input type="number" name="termYears" required /><br />
+
+    <label>Годовая ставка (%):</label>
+    <input type="number" name="rateYearly" step="0.01" required /><br />
+
+    <label>Ставка пени (%):</label>
+    <input type="number" name="lateFeeRate" step="0.01" required /><br />
+
+    <button type="submit">Создать кредит</button>
+</form>
+
+@if (ViewBag.Message != null)
+{
+    <p style="color:green">@ViewBag.Message</p>
+}

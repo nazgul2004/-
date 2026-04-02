@@ -1,0 +1,220 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="container py-5">
+    <!-- Заголовок с анимацией -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary mb-3">
+            <i class="fas fa-utensils me-3"></i>Система управления производством
+        </h1>
+        <p class="lead text-muted">Управляйте всеми аспектами вашего бизнеса в одном месте</p>
+    </div>
+
+    <!-- Основное меню навигации -->
+    <div class="row g-4">
+        <!-- Сырье и ингредиенты -->
+        <div class="col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h4 class="mb-0">
+                        <i class="fas fa-seedling text-success me-2"></i>Сырье и ингредиенты
+                    </h4>
+                </div>
+                <div class="card-body px-4">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Index", "Ингредиенты")" class="btn btn-outline-success btn-lg text-start py-3 rounded-3">
+                            <i class="fas fa-carrot me-2"></i>Ингредиенты
+                            <i class="fas fa-chevron-right float-end"></i>
+                        </a>
+                        <a href="@Url.Action("Index", "ЕдиницыИзмерения")" class="btn btn-outline-success btn-lg text-start py-3 rounded-3">
+                            <i class="fas fa-ruler me-2"></i>Единицы измерения
+                            <i class="fas fa-chevron-right float-end"></i>
+                        </a>
+                        <a href="@Url.Action("Index", "Сырье")" class="btn btn-outline-success btn-lg text-start py-3 rounded-3">
+                            <i class="fas fa-boxes me-2"></i>Сырье
+                            <i class="fas fa-chevron-right float-end"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Производство -->
+        <div class="col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h4 class="mb-0">
+                        <i class="fas fa-industry text-primary me-2"></i>Производство
+                    </h4>
+                </div>
+                <div class="card-body px-4">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Index", "ГотоваяПродукция")" class="btn btn-outline-primary btn-lg text-start py-3 rounded-3">
+                            <i class="fas fa-cube me-2"></i>Готовая продукция
+                            <i class="fas fa-chevron-right float-end"></i>
+                        </a>
+                        <a href="@Url.Action("Index", "Production")" class="btn btn-outline-primary btn-lg text-start py-3 rounded-3">
+                            <i class="fas fa-cogs me-2"></i>Производство продукции
+                            <i class="fas fa-chevron-right float-end"></i>
+                        </a>
+                        <a href="@Url.Action("Index", "ProdazhaProdukcii")" class="btn btn-outline-primary btn-lg text-start py-3 rounded-3">
+                            <i class="fas fa-shopping-cart me-2"></i>Продажа продукции
+                            <i class="fas fa-chevron-right float-end"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Финансы -->
+        <div class="col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h4 class="mb-0">
+                        <i class="fas fa-coins text-warning me-2"></i>Финансы
+                    </h4>
+                </div>
+                <div class="card-body px-4">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Index", "ЗакупкаСырья")" class="btn btn-outline-warning btn-lg text-start py-3 rounded-3">
+                            <i class="fas fa-truck me-2"></i>Закупка сырья
+                            <i class="fas fa-chevron-right float-end"></i>
+                        </a>
+                        <a href="@Url.Action("Index", "Бюджет")" class="btn btn-outline-warning btn-lg text-start py-3 rounded-3">
+                            <i class="fas fa-chart-pie me-2"></i>Бюджет
+                            <i class="fas fa-chevron-right float-end"></i>
+                        </a>
+                        <a href="@Url.Action("Index", "Salary")" class="btn btn-outline-warning btn-lg text-start py-3 rounded-3">
+                            <i class="fas fa-money-bill-wave me-2"></i>Зарплата
+                            <i class="fas fa-chevron-right float-end"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кредиты (новая секция) -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h4 class="mb-0">
+                        <i class="fas fa-hand-holding-usd text-danger me-2"></i>Кредиты и платежи
+                    </h4>
+                </div>
+                <div class="card-body px-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a href="@Url.Action("Index", "Credit")" class="btn btn-outline-danger w-100 py-4 rounded-3">
+                                <i class="fas fa-plus-circle fa-2x mb-2 d-block"></i>
+                                <span class="fw-bold">Создание кредита</span>
+                                <small class="d-block text-muted">Оформление нового кредита</small>
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="@Url.Action("Index", "Payment")" class="btn btn-outline-warning w-100 py-4 rounded-3">
+                                <i class="fas fa-calendar-alt fa-2x mb-2 d-block"></i>
+                                <span class="fw-bold">Генерация платежей</span>
+                                <small class="d-block text-muted">Управление платежами</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<!-- Скрипты для анимации и функциональности -->
+@section Scripts {
+    <script>
+        // Анимация при наведении на карточки
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+
+        // Анимация появления элементов
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.card, .btn');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.animation = `fadeInUp 0.5s ease forwards ${index * 0.1}s`;
+            });
+        });
+    </script>
+
+    <style>
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-outline-success, .btn-outline-primary, .btn-outline-warning, .btn-outline-danger {
+            border-width: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-success:hover {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white !important;
+            transform: scale(1.02);
+        }
+
+        .btn-outline-primary:hover {
+            background: linear-gradient(135deg, #007bff, #00bcd4);
+            color: white !important;
+            transform: scale(1.02);
+        }
+
+        .btn-outline-warning:hover {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+            color: white !important;
+            transform: scale(1.02);
+        }
+
+        .btn-outline-danger:hover {
+            background: linear-gradient(135deg, #dc3545, #e83e8c);
+            color: white !important;
+            transform: scale(1.02);
+        }
+
+        .card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+        }
+
+        .bg-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .rounded-4 {
+            border-radius: 1rem !important;
+        }
+
+        .rounded-3 {
+            border-radius: 0.75rem !important;
+        }
+
+        .display-4 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+}

@@ -1,0 +1,31 @@
+﻿@using System.Linq
+@model List<Milk1.Models.ЗакупкаСырья>
+@{
+    ViewData["Title"] = "История закупок";
+}
+
+<h2>История всех закупок</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Сырьё</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+            <th>Дата</th>
+            <th>Сотрудник</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderByDescending(x => x.Дата))
+        {
+            <tr>
+                <td>@item.СырьеNavigation?.Наименование</td>
+                <td>@item.Количество</td>
+                <td>@item.Сумма</td>
+                <td>@(item.Дата?.ToString("dd.MM.yyyy"))</td>
+                <td>@item.СотрудникNavigation?.Фио</td>
+            </tr>
+        }
+    </tbody>
+</table>

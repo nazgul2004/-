@@ -1,0 +1,147 @@
+﻿@using System.Globalization
+@model IEnumerable<Milk1.Models.Сырьё>
+@{
+    ViewData["Title"] = "Сырьё";
+}
+
+<h2>Сырьё</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<button class="btn btn-primary" onclick="addItem()">Добавить сырьё</button>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Наименование</th>
+            <th>Единица измерения</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Наименование</td>
+                <td>@item.ЕдиницаИзмеренияNavigation?.Наименование</td>
+                <td>@item.Количество</td>
+                <td>@item.Сумма.ToString("F2") сом</td>
+                <td>
+                    <button class="btn btn-warning btn-sm"
+                            onclick="editItem(@item.Id, '@item.Наименование', @item.ЕдиницаИзмерения, '@item.Количество', '@item.Сумма')">
+                        Редактировать
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteItem(@item.Id)">
+                        Удалить
+                    </button>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Модальное окно -->
+<div class="modal fade" id="addEditModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Добавить/Редактировать сырьё</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="closeModal()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form asp-action="Save" method="post">
+                    <input type="hidden" id="id" name="Id" />
+                    <div class="form-group">
+                        <label>Наименование</label>
+                        <input type="text" id="наименование" name="Наименование" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Единица измерения</label>
+                        <select id="единицаИзмерения" name="ЕдиницаИзмерения" class="form-control">
+                            @foreach (var unit in ViewBag.ЕдиницыИзмерения)
+                            {
+                                <option value="@unit.Value">@unit.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Количество</label>
+                        <input type="number" id="количество" name="Количество" class="form-control" step="0.01" value="0" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Сумма</label>
+                        <input type="number" id="сумма" name="Сумма" class="form-control" step="0.01" value="0" required />
+                    </div>
+                    <button type="submit" class="btn btn-success">Сохранить</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Закрыть</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Кнопка "Главное меню" -->
+<div class="text-center mt-4">
+    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Главное меню</a>
+</div>
+
+<script>
+       function addItem() {
+        $('#id').val('');
+        $('#наименование').val('');
+        $('#единицаИзмерения').val('');
+        $('#количество').val('0'); // Устанавливаем 0
+        $('#сумма').val('0'); // Устанавливаем 0
+        $('#addEditModal').modal('show');
+    }
+
+    function editItem(id, name, unit, quantity, sum) {
+          $('#id').val(id);
+          $('#наименование').val(name);
+          $('#единицаИзмерения').val(unit);
+
+          // Проверка: если null, оставляем пустую строку
+             let formattedQuantity = (quantity !== null && quantity !== "null") ? quantity.toString().replace(',', '.') : "";
+    let formattedSum = (sum !== null && sum !== "null") ? sum.toString().replace(',', '.') : "";
+
+          $('#количество').val(formattedQuantity);
+          $('#сумма').val(formattedSum);
+
+          $('#addEditModal').modal('show');
+      }
+     
+    function deleteItem(id) {
+        if (confirm("Вы уверены, что хотите удалить этот элемент?")) {
+            $.ajax({
+                url: '@Url.Action("Delete", "Сырье")',
+                type: 'POST',
+                data: { id: id, __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() },
+                success: function (response) {
+                    if (response.success) {
+                        location.reload(); // Перезагрузка страницы после успешного удаления
+                    } else {
+                        alert(response.message); // Вывод сообщения об ошибке
+                    }
+                },
+                error: function () {
+                    alert("Ошибка при удалении.");
+                }
+            });
+        }
+    }
+    function closeModal() {
+        $('#addEditModal').modal('hide');
+    }
+</script>

@@ -1,0 +1,123 @@
+﻿@model dynamic
+@{
+    ViewData["Title"] = "Продажа продукции";
+
+    var selectedKolichestvo = ViewBag.SelectedKolichestvo as double? ?? 0;
+    var selectedData = ViewBag.SelectedData as DateOnly? ?? DateOnly.FromDateTime(DateTime.Now);
+}
+
+<h2>Продажа продукции</h2>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-info">@ViewBag.Message</div>
+}
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Продукция</label>
+        <select class="form-control" id="produkciyaId" name="produkciyaId" required>
+            <option value="">-- Выберите продукцию --</option>
+            @foreach (var p in ViewBag.Produkcii)
+            {
+                <option value="@p.Id"
+                        data-kol="@p.Количество"
+                        data-sum="@p.Сумма">
+                    @p.Наименование
+                </option>
+            }
+        </select>
+    </div>
+    <div class="mt-3 p-3 border rounded bg-success-subtle">
+        <h5>Себестоимость продукции</h5>
+        <p>Себестоимость 1 единицы: <span id="sebestoimostEd">0</span></p>
+        <p>Себестоимость выбранного количества: <span id="sebestoimost">0</span></p>
+    </div>
+
+    <div class="mt-3 p-3 border rounded bg-warning-subtle">
+        <h5>Расчёт суммы продажи</h5>
+        <p id="formula1"></p>
+        <p id="formula2"></p>
+        <h5>Итоговая сумма продажи: <span id="itogSum">0</span></h5>
+        <p>Цена за единицу: <span id="itogPerUnit">0</span></p>
+    </div>
+
+    <div class="mt-3 p-3 border rounded bg-light">
+        <h5>Данные по складу</h5>
+        <p>Количество на складе: <span id="skladKol">0</span></p>
+        <p>Сумма по продукции: <span id="skladSum">0</span></p>
+        <p>Наценка: <span id="nacenkaPercent">@ViewBag.Nacenka</span> %</p>
+    </div>
+
+    <div class="form-group">
+        <label>Количество</label>
+        <input type="number" step="0.01" name="kolichestvo" class="form-control" required
+               value="@(selectedKolichestvo == 0 ? "" : selectedKolichestvo.ToString())" />
+    </div>
+
+    <div class="form-group">
+        <label>Сотрудник</label>
+        <select class="form-control" name="sotrudnikId" asp-items="ViewBag.SotrudnikiList" required>
+            <option value="">-- Выберите сотрудника --</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Дата</label>
+        <input type="date" name="data" class="form-control" required
+               value="@selectedData.ToString("yyyy-MM-dd")" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Продать</button>
+</form>
+
+<script>
+    const select = document.getElementById("produkciyaId");
+    const kolInput = document.querySelector("input[name='kolichestvo']");
+    const nacenka = parseFloat(document.getElementById("nacenkaPercent").innerText);
+
+    function calculate() {
+        const selected = select.options[select.selectedIndex];
+
+        const skladKol = parseFloat(selected.getAttribute("data-kol")) || 0;
+        const skladSum = parseFloat(selected.getAttribute("data-sum")) || 0;
+        const kolProd = parseFloat(kolInput.value) || 0;
+
+        document.getElementById("skladKol").innerText = skladKol;
+        document.getElementById("skladSum").innerText = skladSum;
+
+        if (skladKol > 0 && kolProd > 0) {
+            // Себестоимость за единицу
+            const sebestoimostEd = skladSum / skladKol;
+            document.getElementById("sebestoimostEd").innerText = sebestoimostEd.toFixed(3);
+
+            // Себестоимость выбранного количества
+            const sebestoimost = sebestoimostEd * kolProd;
+            document.getElementById("sebestoimost").innerText = sebestoimost.toFixed(3);
+
+            // Сумма продажи с наценкой
+            const sale = sebestoimost * (1 + nacenka / 100);
+            // Цена за единицу при продаже
+            const salePerUnit = sale / kolProd;
+
+            document.getElementById("formula1").innerText =
+                `(${skladSum} / ${skladKol}) × ${kolProd} = ${sebestoimost.toFixed(3)}`;
+
+            document.getElementById("formula2").innerText =
+                `${sebestoimost.toFixed(3)} × (1 + ${nacenka} / 100) = ${sale.toFixed(2)}`;
+
+            document.getElementById("itogSum").innerText = sale.toFixed(2);
+            document.getElementById("itogPerUnit").innerText = salePerUnit.toFixed(2);
+        } else {
+            document.getElementById("sebestoimostEd").innerText = "0";
+            document.getElementById("sebestoimost").innerText = "0";
+            document.getElementById("formula1").innerText = "";
+            document.getElementById("formula2").innerText = "";
+            document.getElementById("itogSum").innerText = "0";
+            document.getElementById("itogPerUnit").innerText = "0";
+        }
+    }
+
+    select.addEventListener("change", calculate);
+    kolInput.addEventListener("input", calculate);
+</script>

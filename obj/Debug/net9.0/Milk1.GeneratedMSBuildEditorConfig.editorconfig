@@ -1,0 +1,121 @@
+is_global = true
+build_property.TargetFramework = net9.0
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Milk1
+build_property.RootNamespace = Milk1
+build_property.ProjectDir = C:\4 курс(1 семестр)\Тестирование\Milk1\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\4 курс(1 семестр)\Тестирование\Milk1
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Credit/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3JlZGl0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Payment/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/ProdazhaProdukcii/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZGF6aGFQcm9kdWtjaWlcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/ProdazhaProdukcii/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZGF6aGFQcm9kdWtjaWlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Production/History.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdGlvblxIaXN0b3J5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Production/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdGlvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Salary/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FsYXJ5XEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Salary/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FsYXJ5XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Бюджет/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Nc0JHRjtC00LbQtdGCXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/ГотоваяПродукция/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Nc0JPQvtGC0L7QstCw0Y/Qn9GA0L7QtNGD0LrRhtC40Y9cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Единицыизмерения/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Nc0JXQtNC40L3QuNGG0YvQuNC30LzQtdGA0LXQvdC40Y9cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/ЗакупкаСырья/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Nc0JfQsNC60YPQv9C60LDQodGL0YDRjNGPXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/ЗакупкаСырья/Index1.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Nc0JfQsNC60YPQv9C60LDQodGL0YDRjNGPXEluZGV4MS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Ингредиенты/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Nc0JjQvdCz0YDQtdC00LjQtdC90YLRi1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Сотрудники/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Nc0KHQvtGC0YDRg9C00L3QuNC60LhcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Сырье/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Nc0KHRi9GA0YzQtVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/4 курс(1 семестр)/Тестирование/Milk1/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-dlqdegyo7o

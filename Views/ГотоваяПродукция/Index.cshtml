@@ -1,0 +1,124 @@
+﻿@model List<Milk1.Models.ГотоваяПродукция>
+@using (Html.BeginForm()) { var единицыИзмерения = ViewBag.ЕдиницыИзмерения as SelectList; }
+
+<h2>Готовая продукция</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+<!-- Кнопка "Главное меню" -->
+<div class="text-center mt-4">
+    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Главное меню</a>
+</div>
+<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">Добавить продукцию</button>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Наименование</th>
+            <th>Единица измерения</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var продукт in Model)
+        {
+            <tr>
+                <td>@продукт.Наименование</td>
+                <td>@продукт.ЕдиницаИзмерения1Navigation.Наименование</td>
+                <td>@продукт.Количество</td>
+                <td>@продукт.Сумма.ToString("F2") сом</td>
+                <td>
+                    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editModal-@продукт.Id">Изменить</button>
+                    <form asp-action="Удалить" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@продукт.Id" />
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить продукцию?');">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            <!-- Modal для редактирования -->
+            <div class="modal fade" id="editModal-@продукт.Id" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Редактировать продукцию</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form asp-action="Изменить" method="post">
+                                <input type="hidden" name="id" value="@продукт.Id" />
+                                <div class="mb-3">
+                                    <label>Наименование</label>
+                                    <input type="text" name="наименование" class="form-control" value="@продукт.Наименование" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label>Единица измерения</label>
+                                    <select name="единицаИзмерения" class="form-control" required>
+                                        @foreach (var item in ViewBag.ЕдиницыИзмерения)
+                                        {
+                                            <option value="@item.Value" selected="@(продукт.ЕдиницаИзмерения1 == int.Parse(item.Value) ? "selected" : null)">@item.Text</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label>Количество</label>
+                                    <input type="number" name="количество" class="form-control" value="@продукт.Количество.ToString().Replace(',', '.')" step="0.00001" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label>Сумма</label>
+                                    <input type="number" name="сумма" class="form-control" value="@продукт.Сумма.ToString().Replace(',', '.')" step="0.00001" required />
+                                </div>
+                                <button type="submit" class="btn btn-primary">Сохранить</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </tbody>
+</table>
+
+<!-- Modal для добавления -->
+<div class="modal fade" id="addModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Добавить продукцию</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form asp-action="Добавить" method="post">
+                    <div class="mb-3">
+                        <label>Наименование</label>
+                        <input type="text" name="наименование" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label>Единица измерения</label>
+                        <select name="единицаИзмерения" class="form-control" required>
+                            @foreach (var item in ViewBag.ЕдиницыИзмерения)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Количество</label>
+                        <input type="number" name="количество" class="form-control" step="0.00001" value="0" required />
+                    </div>
+                    <div class="mb-3">
+                        <label>Сумма</label>
+                        <input type="number" name="сумма" class="form-control" step="0.00001" value="0" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Добавить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
